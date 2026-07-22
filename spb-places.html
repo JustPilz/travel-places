@@ -274,6 +274,14 @@
       margin-bottom: 4px;
     }
 
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+    }
+
     .city {
       display: inline-block;
       font-size: 0.7rem;
@@ -282,7 +290,6 @@
       text-transform: uppercase;
       padding: 2px 8px;
       border-radius: 999px;
-      margin-top: 6px;
     }
 
     .city-spb {
@@ -293,6 +300,28 @@
     .city-closed {
       background: rgba(212, 120, 106, 0.14);
       color: var(--closed);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .tag-must {
+      background: #ff4d6d;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 77, 109, 0.55);
+    }
+
+    .tag-priority {
+      background: rgba(232, 184, 109, 0.16);
+      color: var(--warn);
+      border: 1px solid rgba(232, 184, 109, 0.35);
     }
 
     .hours { color: var(--ink); white-space: pre-line; }
@@ -546,7 +575,10 @@
               <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
               <td>
                 <div class="name">Futurione Emotions</div>
-                <span class="city city-spb">СПб · ТРК Пик</span>
+                <div class="meta-row">
+                  <span class="city city-spb">СПб · ТРК Пик</span>
+                  <span class="tag tag-must">100%</span>
+                </div>
               </td>
               <td class="hours">Ежедневно 10:00–22:00</td>
               <td class="price">Будни до 16:00 ~1 090 ₽; после 16:00 и выходные ~1 570 ₽; семейные ~3 070 / 4 510 ₽; чайная +670 ₽. На сайте −100 ₽</td>
@@ -635,7 +667,10 @@
               <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
               <td>
                 <div class="name">PinkRabbit музей</div>
-                <span class="city city-spb">СПб · 18+</span>
+                <div class="meta-row">
+                  <span class="city city-spb">СПб · 18+</span>
+                  <span class="tag tag-must">100%</span>
+                </div>
               </td>
               <td class="hours">Круглосуточно (24/7)
 Экскурсии: будни каждый час 13:00–21:00 (последняя в 20:00); выходные 12:00–21:00</td>
@@ -647,7 +682,10 @@
               <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
               <td>
                 <div class="name">Гранд Макет Россия</div>
-                <span class="city city-spb">СПб · Цветочная</span>
+                <div class="meta-row">
+                  <span class="city city-spb">СПб · Цветочная</span>
+                  <span class="tag tag-must">100%</span>
+                </div>
               </td>
               <td class="hours">Ежедневно 10:00–20:00
 Кассы до 19:15</td>
@@ -659,7 +697,10 @@
               <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
               <td>
                 <div class="name">Музей железных дорог России</div>
-                <span class="city city-spb">СПб · Балтийская</span>
+                <div class="meta-row">
+                  <span class="city city-spb">СПб · Балтийская</span>
+                  <span class="tag tag-must">100%</span>
+                </div>
               </td>
               <td class="hours">Чт–пн 10:00–18:00; ср 12:30–20:30; вт — выходной
 Вход заканчивается за 1 час до закрытия</td>
@@ -683,7 +724,10 @@
               <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
               <td>
                 <div class="name">Музей истории денег</div>
-                <span class="city city-spb">СПб · Петропавловка</span>
+                <div class="meta-row">
+                  <span class="city city-spb">СПб · Петропавловка</span>
+                  <span class="tag tag-priority">high</span>
+                </div>
               </td>
               <td class="hours">Май–сент.: ежедневно 10:00–20:00
 Окт.–апр.: пт–ср 10:00–20:00, чт — выходной
