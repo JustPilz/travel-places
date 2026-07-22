@@ -17,6 +17,8 @@
       --spb-dim: #9bc24f;
       --msk: #f0b46a;
       --msk-dim: #d49a52;
+      --kgd: #6ac8f0;
+      --kgd-dim: #4aa8d0;
       --radius: 16px;
       --font: "Manrope", system-ui, sans-serif;
       --display: "Instrument Serif", Georgia, serif;
@@ -78,7 +80,7 @@
 
     .cities {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       animation: rise 0.7s ease 0.1s both;
     }
@@ -113,6 +115,11 @@
       background: rgba(36, 28, 24, 0.9);
     }
 
+    .city-kgd:hover {
+      border-color: var(--kgd-dim);
+      background: rgba(24, 32, 40, 0.9);
+    }
+
     .city-label {
       font-size: 0.72rem;
       font-weight: 700;
@@ -132,6 +139,7 @@
 
     .city-spb .city-name { color: var(--spb); }
     .city-msk .city-name { color: var(--msk); }
+    .city-kgd .city-name { color: var(--kgd); }
 
     .city-meta {
       font-size: 0.92rem;
@@ -149,6 +157,7 @@
 
     .city-spb .city-cta { color: var(--spb); }
     .city-msk .city-cta { color: var(--msk); }
+    .city-kgd .city-cta { color: var(--kgd); }
 
     .city-cta span {
       transition: transform 0.15s;
@@ -217,7 +226,7 @@
     </header>
 
     <div class="cities">
-      <a class="city city-spb" href="spb-places.html">
+      <a class="city city-spb" href="spb.html">
         <div>
           <div class="city-label">Город</div>
           <div class="city-name">Санкт‑Петербург</div>
@@ -228,13 +237,24 @@
         </div>
       </a>
 
-      <a class="city city-msk" href="moscow-places.html">
+      <a class="city city-msk" href="moscow.html">
         <div>
           <div class="city-label">Город</div>
           <div class="city-name">Москва</div>
         </div>
         <div>
           <p class="city-meta">Иммерсивные выставки и арт‑пространства.</p>
+          <div class="city-cta">Открыть <span aria-hidden="true">→</span></div>
+        </div>
+      </a>
+
+      <a class="city city-kgd" href="kaliningrad.html">
+        <div>
+          <div class="city-label">Город</div>
+          <div class="city-name">Калининград</div>
+        </div>
+        <div>
+          <p class="city-meta">Собор, янтарь, форт и синагога.</p>
           <div class="city-cta">Открыть <span aria-hidden="true">→</span></div>
         </div>
       </a>
