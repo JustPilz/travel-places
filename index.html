@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Куда сходить</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #101210;
+      --ink: #e8efe9;
+      --muted: #8fa399;
+      --line: #2a3330;
+      --spb: #c4f06a;
+      --spb-dim: #9bc24f;
+      --msk: #f0b46a;
+      --msk-dim: #d49a52;
+      --radius: 16px;
+      --font: "Manrope", system-ui, sans-serif;
+      --display: "Instrument Serif", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse 70% 45% at 15% -5%, #1e3a2a 0%, transparent 55%),
+        radial-gradient(ellipse 55% 40% at 95% 5%, #3a2418 0%, transparent 50%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 56px 20px 72px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    header {
+      margin-bottom: 40px;
+      max-width: 560px;
+      animation: rise 0.7s ease both;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 8vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .lede {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 40ch;
+    }
+
+    .cities {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      animation: rise 0.7s ease 0.1s both;
+    }
+
+    .city {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 220px;
+      padding: 28px 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: inherit;
+      background: rgba(20, 24, 22, 0.72);
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .city:hover {
+      transform: translateY(-2px);
+    }
+
+    .city-spb:hover {
+      border-color: var(--spb-dim);
+      background: rgba(30, 42, 34, 0.9);
+    }
+
+    .city-msk:hover {
+      border-color: var(--msk-dim);
+      background: rgba(36, 28, 24, 0.9);
+    }
+
+    .city-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .city-name {
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 4vw, 2.2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .city-spb .city-name { color: var(--spb); }
+    .city-msk .city-name { color: var(--msk); }
+
+    .city-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 28ch;
+    }
+
+    .city-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .city-spb .city-cta { color: var(--spb); }
+    .city-msk .city-cta { color: var(--msk); }
+
+    .city-cta span {
+      transition: transform 0.15s;
+    }
+
+    .city:hover .city-cta span {
+      transform: translateX(3px);
+    }
+
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      animation: rise 0.7s ease 0.18s both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 36px 16px 48px;
+        justify-content: flex-start;
+        padding-top: 48px;
+      }
+
+      header {
+        margin-bottom: 28px;
+      }
+
+      h1 {
+        font-size: clamp(2.4rem, 12vw, 3.2rem);
+      }
+
+      .lede {
+        font-size: 0.98rem;
+      }
+
+      .cities {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .city {
+        min-height: 0;
+        gap: 20px;
+        padding: 22px 18px;
+      }
+
+      .city:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Справочник мест</div>
+      <h1>Куда сходить</h1>
+      <p class="lede">
+        Режим работы, цены и условия посещения — выберите город.
+      </p>
+    </header>
+
+    <div class="cities">
+      <a class="city city-spb" href="spb-places.html">
+        <div>
+          <div class="city-label">Город</div>
+          <div class="city-name">Санкт‑Петербург</div>
+        </div>
+        <div>
+          <p class="city-meta">Музеи, студии и интерактивные пространства.</p>
+          <div class="city-cta">Открыть <span aria-hidden="true">→</span></div>
+        </div>
+      </a>
+
+      <a class="city city-msk" href="moscow-places.html">
+        <div>
+          <div class="city-label">Город</div>
+          <div class="city-name">Москва</div>
+        </div>
+        <div>
+          <p class="city-meta">Иммерсивные выставки и арт‑пространства.</p>
+          <div class="city-cta">Открыть <span aria-hidden="true">→</span></div>
+        </div>
+      </a>
+    </div>
+
+    <footer>
+      Цены уточняйте перед визитом на сайте места.
+    </footer>
+  </div>
+</body>
+</html>
