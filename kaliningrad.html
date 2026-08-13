@@ -1,681 +1,834 @@
-﻿<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Куда сходить: Калининград</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #101418;
-      --bg-elevated: #182028;
-      --bg-row: #141a20;
-      --ink: #e8eef2;
-      --muted: #8fa3b0;
-      --line: #2a3640;
-      --accent: #6ac8f0;
-      --accent-dim: #4aa8d0;
-      --warn: #e8b86d;
-      --closed: #d4786a;
-      --radius: 14px;
-      --font: "Manrope", system-ui, sans-serif;
-      --display: "Instrument Serif", Georgia, serif;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <title>Куда сходить: Калининград</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #101418;
+        --bg-elevated: #182028;
+        --bg-row: #141a20;
+        --ink: #e8eef2;
+        --muted: #8fa3b0;
+        --line: #2a3640;
+        --accent: #6ac8f0;
+        --accent-dim: #4aa8d0;
+        --warn: #e8b86d;
+        --closed: #d4786a;
+        --radius: 14px;
+        --font: 'Manrope', system-ui, sans-serif;
+        --display: 'Instrument Serif', Georgia, serif;
+      }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    body {
-      font-family: var(--font);
-      background:
-        radial-gradient(ellipse 80% 50% at 10% -10%, #183040 0%, transparent 55%),
-        radial-gradient(ellipse 60% 40% at 100% 0%, #1c2834 0%, transparent 50%),
-        var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
-    }
+      body {
+        font-family: var(--font);
+        background:
+          radial-gradient(
+            ellipse 80% 50% at 10% -10%,
+            #183040 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 60% 40% at 100% 0%,
+            #1c2834 0%,
+            transparent 50%
+          ),
+          var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+        min-height: 100vh;
+      }
 
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 48px 20px 80px;
-    }
-
-    .nav {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
-      animation: rise 0.7s ease both;
-    }
-
-    .nav a {
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      color: var(--muted);
-      transition: color 0.15s, border-color 0.15s, background 0.15s;
-    }
-
-    .nav a:hover {
-      color: var(--ink);
-      border-color: var(--accent-dim);
-    }
-
-    .nav a.is-active {
-      color: #0c141a;
-      background: var(--accent);
-      border-color: var(--accent);
-    }
-
-    header {
-      margin-bottom: 40px;
-      max-width: 640px;
-      animation: rise 0.7s ease 0.04s both;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 14px;
-    }
-
-    h1 {
-      font-family: var(--display);
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 16px;
-    }
-
-    h1 em {
-      font-style: italic;
-      color: var(--accent);
-    }
-
-    .lede {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 52ch;
-    }
-
-    .notes {
-      display: grid;
-      gap: 10px;
-      margin: 28px 0 36px;
-      animation: rise 0.7s ease 0.08s both;
-    }
-
-    .note {
-      border-left: 3px solid var(--warn);
-      background: rgba(232, 184, 109, 0.08);
-      padding: 12px 16px;
-      border-radius: 0 var(--radius) var(--radius) 0;
-      font-size: 0.92rem;
-      color: #a8c9dc;
-    }
-
-    .note strong { color: var(--warn); font-weight: 600; }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 18px;
-      animation: rise 0.7s ease 0.12s both;
-    }
-
-    .search {
-      flex: 1 1 220px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--line);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 12px 18px;
-      font: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .search::placeholder { color: var(--muted); }
-
-    .search:focus {
-      border-color: var(--accent-dim);
-      box-shadow: 0 0 0 3px rgba(106, 200, 240, 0.14);
-    }
-
-    .count {
-      font-size: 0.85rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .check-cell {
-      width: 44px;
-      text-align: center;
-      vertical-align: middle !important;
-    }
-
-    thead th.check-cell {
-      padding-left: 12px;
-      padding-right: 12px;
-    }
-
-    .pick {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-      cursor: pointer;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-top: 18px;
-      animation: rise 0.7s ease 0.18s both;
-    }
-
-    .copy-btn {
-      font: inherit;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #0c141a;
-      background: var(--accent);
-      border: none;
-      border-radius: 999px;
-      padding: 12px 22px;
-      cursor: pointer;
-      transition: background 0.15s, transform 0.15s;
-    }
-
-    .copy-btn:hover { background: var(--accent-dim); }
-    .copy-btn:active { transform: scale(0.98); }
-
-    .copy-status {
-      font-size: 0.85rem;
-      color: var(--muted);
-      min-height: 1.2em;
-    }
-
-    .copy-status.is-ok { color: var(--accent); }
-    .copy-status.is-err { color: var(--closed); }
-
-    .table-shell {
-      border: 1px solid var(--line);
-      border-radius: calc(var(--radius) + 4px);
-      overflow: hidden;
-      background: var(--bg-elevated);
-      animation: rise 0.7s ease 0.16s both;
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 980px;
-    }
-
-    thead th {
-      position: sticky;
-      top: 0;
-      z-index: 1;
-      text-align: left;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      background: #241e2a;
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    tbody td {
-      padding: 16px;
-      vertical-align: top;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.92rem;
-    }
-
-    tbody tr:last-child td { border-bottom: none; }
-
-    tbody tr {
-      background: var(--bg-row);
-      transition: background 0.2s;
-    }
-
-    tbody tr:nth-child(even) { background: #141118; }
-
-    tbody tr:hover { background: #221c28; }
-
-    tbody tr.is-hidden { display: none; }
-
-    .name {
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .city {
-      display: inline-block;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-top: 6px;
-      background: rgba(240, 180, 106, 0.14);
-      color: var(--accent);
-    }
-
-    .hours { color: var(--ink); white-space: pre-line; }
-    .price { color: var(--accent-dim); }
-    .terms { color: var(--muted); }
-
-    a.link {
-      color: var(--accent);
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.15s;
-    }
-
-    a.link:hover { border-bottom-color: var(--accent); }
-
-    .source a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 600;
-      border-bottom: 1px solid rgba(240, 180, 106, 0.4);
-    }
-
-    .source a:hover { border-bottom-color: var(--accent); }
-
-    footer {
-      margin-top: 28px;
-      color: var(--muted);
-      font-size: 0.82rem;
-      animation: rise 0.7s ease 0.2s both;
-    }
-
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 760px) {
       .wrap {
-        padding: 20px 14px 100px;
-      }
-
-      header {
-        margin-bottom: 24px;
-      }
-
-      h1 {
-        font-size: clamp(1.9rem, 9vw, 2.6rem);
-      }
-
-      .lede {
-        font-size: 0.95rem;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 48px 20px 80px;
       }
 
       .nav {
-        margin-bottom: 20px;
-        gap: 8px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+        animation: rise 0.7s ease both;
       }
 
       .nav a {
-        flex: 1 1 auto;
-        text-align: center;
-        padding: 10px 12px;
-        font-size: 0.82rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        transition:
+          color 0.15s,
+          border-color 0.15s,
+          background 0.15s;
       }
 
-      .notes {
-        margin: 20px 0 24px;
+      .nav a:hover {
+        color: var(--ink);
+        border-color: var(--accent-dim);
       }
 
-      .note {
-        font-size: 0.88rem;
-        padding: 12px 14px;
+      .nav a.is-active {
+        color: #0c141a;
+        background: var(--accent);
+        border-color: var(--accent);
       }
 
-      .toolbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
+      header {
+        margin-bottom: 40px;
+        max-width: 640px;
+        animation: rise 0.7s ease 0.04s both;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
         margin-bottom: 14px;
       }
 
+      h1 {
+        font-family: var(--display);
+        font-size: clamp(2.4rem, 5vw, 3.6rem);
+        font-weight: 400;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        margin-bottom: 16px;
+      }
+
+      h1 em {
+        font-style: italic;
+        color: var(--accent);
+      }
+
+      .lede {
+        color: var(--muted);
+        font-size: 1.05rem;
+        max-width: 52ch;
+      }
+
+      .notes {
+        display: grid;
+        gap: 10px;
+        margin: 28px 0 36px;
+        animation: rise 0.7s ease 0.08s both;
+      }
+
+      .note {
+        border-left: 3px solid var(--warn);
+        background: rgba(232, 184, 109, 0.08);
+        padding: 12px 16px;
+        border-radius: 0 var(--radius) var(--radius) 0;
+        font-size: 0.92rem;
+        color: #a8c9dc;
+      }
+
+      .note strong {
+        color: var(--warn);
+        font-weight: 600;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 18px;
+        animation: rise 0.7s ease 0.12s both;
+      }
+
       .search {
-        flex: none;
-        width: 100%;
-        font-size: 16px;
-        padding: 14px 16px;
+        flex: 1 1 220px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--line);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 12px 18px;
+        font: inherit;
+        font-size: 0.95rem;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .search::placeholder {
+        color: var(--muted);
+      }
+
+      .search:focus {
+        border-color: var(--accent-dim);
+        box-shadow: 0 0 0 3px rgba(106, 200, 240, 0.14);
       }
 
       .count {
-        align-self: flex-end;
+        font-size: 0.85rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .check-cell {
+        width: 44px;
+        text-align: center;
+        vertical-align: middle !important;
+      }
+
+      thead th.check-cell {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .pick {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 18px;
+        animation: rise 0.7s ease 0.18s both;
+      }
+
+      .copy-btn {
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #0c141a;
+        background: var(--accent);
+        border: none;
+        border-radius: 999px;
+        padding: 12px 22px;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          transform 0.15s;
+      }
+
+      .copy-btn:hover {
+        background: var(--accent-dim);
+      }
+      .copy-btn:active {
+        transform: scale(0.98);
+      }
+
+      .copy-status {
+        font-size: 0.85rem;
+        color: var(--muted);
+        min-height: 1.2em;
+      }
+
+      .copy-status.is-ok {
+        color: var(--accent);
+      }
+      .copy-status.is-err {
+        color: var(--closed);
       }
 
       .table-shell {
-        border: none;
-        background: transparent;
-        border-radius: 0;
-        overflow: visible;
+        border: 1px solid var(--line);
+        border-radius: calc(var(--radius) + 4px);
+        overflow: hidden;
+        background: var(--bg-elevated);
+        animation: rise 0.7s ease 0.16s both;
       }
 
       .table-scroll {
-        overflow: visible;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
       }
 
       table {
-        min-width: 0;
-        border-collapse: separate;
-        border-spacing: 0;
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 980px;
       }
 
-      thead {
-        display: none;
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        text-align: left;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: #241e2a;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      tbody td {
+        padding: 16px;
+        vertical-align: top;
+        border-bottom: 1px solid var(--line);
+        font-size: 0.92rem;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
       }
 
       tbody tr {
-        display: grid;
-        grid-template-columns: 40px 1fr;
-        gap: 0 10px;
-        margin-bottom: 12px;
-        padding: 14px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--bg-elevated) !important;
+        background: var(--bg-row);
+        transition: background 0.2s;
       }
 
-      tbody tr:last-child {
-        margin-bottom: 0;
+      tbody tr:nth-child(even) {
+        background: #141118;
       }
 
       tbody tr:hover {
-        background: var(--bg-elevated) !important;
+        background: #221c28;
       }
 
       tbody tr.is-hidden {
         display: none;
       }
 
-      tbody td {
-        display: block;
-        padding: 0;
-        border: none;
-        font-size: 0.9rem;
-      }
-
-      tbody td.check-cell {
-        grid-column: 1;
-        grid-row: 1;
-        width: auto;
-        display: flex;
-        align-items: flex-start;
-        justify-content: center;
-        padding-top: 2px;
-      }
-
-      .pick {
-        width: 22px;
-        height: 22px;
-      }
-
-      tbody td:nth-child(2) {
-        grid-column: 2;
-        grid-row: 1;
-        padding-bottom: 12px;
-        margin-bottom: 4px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      tbody td:nth-child(n+3) {
-        grid-column: 1 / -1;
-        padding-top: 10px;
-      }
-
-      tbody td:nth-child(n+3)::before {
-        display: block;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 4px;
-      }
-
-      tbody td:nth-child(3)::before { content: "Режим работы"; }
-      tbody td:nth-child(4)::before { content: "Стоимость билетов"; }
-      tbody td:nth-child(5)::before { content: "Условия посещения"; }
-      tbody td:nth-child(6)::before { content: "Сайт"; }
-
       .name {
-        font-size: 1.05rem;
-        line-height: 1.25;
+        font-weight: 600;
+        color: var(--ink);
+        margin-bottom: 4px;
       }
 
-      .actions {
-        position: sticky;
-        bottom: 0;
-        z-index: 5;
-        margin: 16px -14px -20px;
-        padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
-        background: var(--bg);
-        border-top: 1px solid var(--line);
-        flex-direction: column;
-        align-items: stretch;
+      .city {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 999px;
+        margin-top: 6px;
+        background: rgba(240, 180, 106, 0.14);
+        color: var(--accent);
       }
 
-      .copy-btn {
-        width: 100%;
-        padding: 14px 18px;
-        font-size: 1rem;
-        -webkit-tap-highlight-color: transparent;
+      .hours {
+        color: var(--ink);
+        white-space: pre-line;
+      }
+      .price {
+        color: var(--accent-dim);
+      }
+      .terms {
+        color: var(--muted);
       }
 
-      .copy-status {
-        text-align: center;
+      a.link {
+        color: var(--accent);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.15s;
+      }
+
+      a.link:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      .source a {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(240, 180, 106, 0.4);
+      }
+
+      .source a:hover {
+        border-bottom-color: var(--accent);
       }
 
       footer {
-        margin-top: 20px;
-        font-size: 0.78rem;
-        line-height: 1.45;
-      }
-    }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <nav class="nav" aria-label="Города">
-      <a href="index.html">Все города</a>
-      <a href="spb.html">Санкт-Петербург</a>
-      <a href="moscow.html">Москва</a>
-      <a class="is-active" href="kaliningrad.html">Калининград</a>
-    </nav>
-
-    <header>
-      <div class="eyebrow">Калининград · справочник</div>
-      <h1>Куда сходить: <em>Калининград</em></h1>
-      <p class="lede">
-        Данные на июль 2026 — перед визитом сверяйте на официальном сайте.
-      </p>
-    </header>
-
-    <div class="notes">
-      <div class="note"><strong>Цены</strong> на июль 2026 — перед визитом сверяйте на официальном сайте.</div>
-    </div>
-
-    <div class="toolbar">
-      <input class="search" id="q" type="search" placeholder="Поиск по названию, цене, условиям…" autocomplete="off" />
-      <span class="count" id="count"></span>
-    </div>
-
-    <div class="table-shell">
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th class="check-cell" aria-label="Выбор"></th>
-              <th>Название</th>
-              <th>Режим работы</th>
-              <th>Стоимость билетов</th>
-              <th>Условия посещения</th>
-              <th>Сайт</th>
-            </tr>
-          </thead>
-          <tbody id="rows">
-            <tr>
-              <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
-              <td>
-                <div class="name">Кафедральный собор (остров Канта)</div>
-                <span class="city">Калининград · остров Канта</span>
-              </td>
-              <td class="hours">Ежедневно 10:00–19:00
-Касса до 18:30</td>
-              <td class="price">Музей Канта: 300 ₽ взрослый, 100 ₽ школьный/студенческий. Органный мини-концерт и расширенные программы — отдельно (от ~700 ₽)</td>
-              <td class="terms">ул. Канта, 1. Могила Канта снаружи. На органные концерты и спецпрограммы — билеты заранее на сайте.</td>
-              <td class="source"><a href="https://sobor39.ru/" target="_blank" rel="noopener">sobor39.ru</a></td>
-            </tr>
-            <tr>
-              <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
-              <td>
-                <div class="name">Музей янтаря</div>
-                <span class="city">Калининград · Верхнее озеро</span>
-              </td>
-              <td class="hours">Окт–апр: вт–вс 10:00–18:00 (касса до 17:00), пн — выходной
-Май–сен: ежедневно 10:00–19:00 (касса до 18:00)</td>
-              <td class="price">Экспозиция: 500 ₽ взрослый; 300 ₽ студенты; 200 ₽ школьники и пенсионеры; до 7 лет бесплатно</td>
-              <td class="terms">пл. Маршала Василевского, 1 (башня Дона). Есть санитарные дни — проверяйте на сайте. Пушкинская карта.</td>
-              <td class="source"><a href="https://www.ambermuseum.ru/" target="_blank" rel="noopener">ambermuseum.ru</a></td>
-            </tr>
-            <tr>
-              <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
-              <td>
-                <div class="name">Форт №11 «Дёнхофф»</div>
-                <span class="city">Калининград · Энергетиков</span>
-              </td>
-              <td class="hours">Ежедневно
-Лето (с 1 июня): касса 10:00–18:00
-Осень–зима: касса 10:30–17:30</td>
-              <td class="price">С 01.05.2026: 600 ₽ полный; 300 ₽ льготный (дети от 7, студенты, пенсионеры); экскурсия +150 ₽. До 7 лет и ветераны ВОВ — бесплатно</td>
-              <td class="terms">ул. Энергетиков. Экскурсии по расписанию (часто 11:00 / 13:00 / 15:00 / 17:00). Внутри прохладно — берите тёплую одежду.</td>
-              <td class="source"><a href="https://fortdonhoff.ru/" target="_blank" rel="noopener">fortdonhoff.ru</a></td>
-            </tr>
-            <tr>
-              <td class="check-cell"><input type="checkbox" class="pick" aria-label="Выбрать место" /></td>
-              <td>
-                <div class="name">Новая синагога</div>
-                <span class="city">Калининград · остров Ломзе</span>
-              </td>
-              <td class="hours">Вс–чт 11:00–17:00
-Пт: летом 11:00–17:00, зимой 11:00–15:00
-Сб — выходной</td>
-              <td class="price">500 ₽; ученики 400 ₽</td>
-              <td class="terms">ул. Октябрьская, 1А. Музей в синагоге; экскурсии на русском / английском / немецком. Суббота закрыта.</td>
-              <td class="source"><a href="https://jmkaliningrad.org/" target="_blank" rel="noopener">jmkaliningrad.org</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="copy-btn" id="copySelected">Скопировать результат выбранного</button>
-      <span class="copy-status" id="copyStatus" aria-live="polite"></span>
-    </div>
-
-    <footer>
-      Цены уточняйте перед визитом на сайте места.
-    </footer>
-  </div>
-
-  <script>
-    const q = document.getElementById("q");
-    const rows = [...document.querySelectorAll("#rows tr")];
-    const count = document.getElementById("count");
-    const copyBtn = document.getElementById("copySelected");
-    const copyStatus = document.getElementById("copyStatus");
-
-    function update() {
-      const needle = q.value.trim().toLowerCase();
-      let shown = 0;
-      for (const row of rows) {
-        const hit = !needle || row.textContent.toLowerCase().includes(needle);
-        row.classList.toggle("is-hidden", !hit);
-        if (hit) shown++;
-      }
-      count.textContent = shown + " из " + rows.length;
-    }
-
-    function selectedNames() {
-      return rows
-        .filter((row) => row.querySelector(".pick")?.checked)
-        .map((row) => row.querySelector(".name")?.textContent.trim() || "")
-        .filter(Boolean);
-    }
-
-    async function copySelected() {
-      const names = selectedNames();
-      copyStatus.classList.remove("is-ok", "is-err");
-
-      if (!names.length) {
-        copyStatus.textContent = "Ничего не выбрано";
-        copyStatus.classList.add("is-err");
-        return;
+        margin-top: 28px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        animation: rise 0.7s ease 0.2s both;
       }
 
-      const text = names.join("\n");
-      try {
-        await navigator.clipboard.writeText(text);
-        copyStatus.textContent = "Скопировано: " + names.length;
-        copyStatus.classList.add("is-ok");
-      } catch {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.left = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand("copy");
-        document.body.removeChild(ta);
-        if (ok) {
-          copyStatus.textContent = "Скопировано: " + names.length;
-          copyStatus.classList.add("is-ok");
-        } else {
-          copyStatus.textContent = "Не удалось скопировать";
-          copyStatus.classList.add("is-err");
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
       }
-    }
 
-    q.addEventListener("input", update);
-    copyBtn.addEventListener("click", copySelected);
-    update();
-  </script>
-</body>
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 20px 14px 100px;
+        }
+
+        header {
+          margin-bottom: 24px;
+        }
+
+        h1 {
+          font-size: clamp(1.9rem, 9vw, 2.6rem);
+        }
+
+        .lede {
+          font-size: 0.95rem;
+        }
+
+        .nav {
+          margin-bottom: 20px;
+          gap: 8px;
+        }
+
+        .nav a {
+          flex: 1 1 auto;
+          text-align: center;
+          padding: 10px 12px;
+          font-size: 0.82rem;
+        }
+
+        .notes {
+          margin: 20px 0 24px;
+        }
+
+        .note {
+          font-size: 0.88rem;
+          padding: 12px 14px;
+        }
+
+        .toolbar {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 8px;
+          margin-bottom: 14px;
+        }
+
+        .search {
+          flex: none;
+          width: 100%;
+          font-size: 16px;
+          padding: 14px 16px;
+        }
+
+        .count {
+          align-self: flex-end;
+        }
+
+        .table-shell {
+          border: none;
+          background: transparent;
+          border-radius: 0;
+          overflow: visible;
+        }
+
+        .table-scroll {
+          overflow: visible;
+        }
+
+        table {
+          min-width: 0;
+          border-collapse: separate;
+          border-spacing: 0;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody tr {
+          display: grid;
+          grid-template-columns: 40px 1fr;
+          gap: 0 10px;
+          margin-bottom: 12px;
+          padding: 14px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius);
+          background: var(--bg-elevated) !important;
+        }
+
+        tbody tr:last-child {
+          margin-bottom: 0;
+        }
+
+        tbody tr:hover {
+          background: var(--bg-elevated) !important;
+        }
+
+        tbody tr.is-hidden {
+          display: none;
+        }
+
+        tbody td {
+          display: block;
+          padding: 0;
+          border: none;
+          font-size: 0.9rem;
+        }
+
+        tbody td.check-cell {
+          grid-column: 1;
+          grid-row: 1;
+          width: auto;
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+          padding-top: 2px;
+        }
+
+        .pick {
+          width: 22px;
+          height: 22px;
+        }
+
+        tbody td:nth-child(2) {
+          grid-column: 2;
+          grid-row: 1;
+          padding-bottom: 12px;
+          margin-bottom: 4px;
+          border-bottom: 1px solid var(--line);
+        }
+
+        tbody td:nth-child(n + 3) {
+          grid-column: 1 / -1;
+          padding-top: 10px;
+        }
+
+        tbody td:nth-child(n + 3)::before {
+          display: block;
+          font-size: 0.68rem;
+          font-weight: 700;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: var(--muted);
+          margin-bottom: 4px;
+        }
+
+        tbody td:nth-child(3)::before {
+          content: 'Режим работы';
+        }
+        tbody td:nth-child(4)::before {
+          content: 'Стоимость билетов';
+        }
+        tbody td:nth-child(5)::before {
+          content: 'Условия посещения';
+        }
+        tbody td:nth-child(6)::before {
+          content: 'Сайт';
+        }
+
+        .name {
+          font-size: 1.05rem;
+          line-height: 1.25;
+        }
+
+        .actions {
+          position: sticky;
+          bottom: 0;
+          z-index: 5;
+          margin: 16px -14px -20px;
+          padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+          background: var(--bg);
+          border-top: 1px solid var(--line);
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .copy-btn {
+          width: 100%;
+          padding: 14px 18px;
+          font-size: 1rem;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .copy-status {
+          text-align: center;
+        }
+
+        footer {
+          margin-top: 20px;
+          font-size: 0.78rem;
+          line-height: 1.45;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="nav" aria-label="Города">
+        <a href="index.html">Все города</a>
+        <a href="spb.html">Санкт-Петербург</a>
+        <a href="moscow.html">Москва</a>
+        <a class="is-active" href="kaliningrad.html">Калининград</a>
+      </nav>
+
+      <header>
+        <div class="eyebrow">Калининград · справочник</div>
+        <h1>Куда сходить: <em>Калининград</em></h1>
+        <p class="lede">
+          Данные на июль 2026 — перед визитом сверяйте на официальном сайте.
+        </p>
+      </header>
+
+      <div class="notes">
+        <div class="note">
+          <strong>Цены</strong> на июль 2026 — перед визитом сверяйте на
+          официальном сайте.
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input
+          class="search"
+          id="q"
+          type="search"
+          placeholder="Поиск по названию, цене, условиям…"
+          autocomplete="off"
+        />
+        <span class="count" id="count"></span>
+      </div>
+
+      <div class="table-shell">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="check-cell" aria-label="Выбор"></th>
+                <th>Название</th>
+                <th>Режим работы</th>
+                <th>Стоимость билетов</th>
+                <th>Условия посещения</th>
+                <th>Сайт</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+              <tr>
+                <td class="check-cell">
+                  <input
+                    type="checkbox"
+                    class="pick"
+                    aria-label="Выбрать место"
+                  />
+                </td>
+                <td>
+                  <div class="name">Кафедральный собор (остров Канта)</div>
+                  <span class="city">Калининград · остров Канта</span>
+                </td>
+                <td class="hours">Ежедневно 10:00–19:00 Касса до 18:30</td>
+                <td class="price">
+                  Музей Канта: 300 ₽ взрослый, 100 ₽ школьный/студенческий.
+                  Органный мини-концерт и расширенные программы — отдельно (от
+                  ~700 ₽)
+                </td>
+                <td class="terms">
+                  ул. Канта, 1. Могила Канта снаружи. На органные концерты и
+                  спецпрограммы — билеты заранее на сайте.
+                </td>
+                <td class="source">
+                  <a href="https://sobor39.ru/" target="_blank" rel="noopener"
+                    >sobor39.ru</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="check-cell">
+                  <input
+                    type="checkbox"
+                    class="pick"
+                    aria-label="Выбрать место"
+                  />
+                </td>
+                <td>
+                  <div class="name">Музей янтаря</div>
+                  <span class="city">Калининград · Верхнее озеро</span>
+                </td>
+                <td class="hours">
+                  Окт–апр: вт–вс 10:00–18:00 (касса до 17:00), пн — выходной
+                  Май–сен: ежедневно 10:00–19:00 (касса до 18:00)
+                </td>
+                <td class="price">
+                  Экспозиция: 500 ₽ взрослый; 300 ₽ студенты; 200 ₽ школьники и
+                  пенсионеры; до 7 лет бесплатно
+                </td>
+                <td class="terms">
+                  пл. Маршала Василевского, 1 (башня Дона). Есть санитарные дни
+                  — проверяйте на сайте. Пушкинская карта.
+                </td>
+                <td class="source">
+                  <a
+                    href="https://www.ambermuseum.ru/"
+                    target="_blank"
+                    rel="noopener"
+                    >ambermuseum.ru</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="check-cell">
+                  <input
+                    type="checkbox"
+                    class="pick"
+                    aria-label="Выбрать место"
+                  />
+                </td>
+                <td>
+                  <div class="name">Форт №11 «Дёнхофф»</div>
+                  <span class="city">Калининград · Энергетиков</span>
+                </td>
+                <td class="hours">
+                  Ежедневно Лето (с 1 июня): касса 10:00–18:00 Осень–зима: касса
+                  10:30–17:30
+                </td>
+                <td class="price">
+                  С 01.05.2026: 600 ₽ полный; 300 ₽ льготный (дети от 7,
+                  студенты, пенсионеры); экскурсия +150 ₽. До 7 лет и ветераны
+                  ВОВ — бесплатно
+                </td>
+                <td class="terms">
+                  ул. Энергетиков. Экскурсии по расписанию (часто 11:00 / 13:00
+                  / 15:00 / 17:00). Внутри прохладно — берите тёплую одежду.
+                </td>
+                <td class="source">
+                  <a
+                    href="https://fortdonhoff.ru/"
+                    target="_blank"
+                    rel="noopener"
+                    >fortdonhoff.ru</a
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td class="check-cell">
+                  <input
+                    type="checkbox"
+                    class="pick"
+                    aria-label="Выбрать место"
+                  />
+                </td>
+                <td>
+                  <div class="name">Новая синагога</div>
+                  <span class="city">Калининград · остров Ломзе</span>
+                </td>
+                <td class="hours">
+                  Вс–чт 11:00–17:00 Пт: летом 11:00–17:00, зимой 11:00–15:00 Сб
+                  — выходной
+                </td>
+                <td class="price">500 ₽; ученики 400 ₽</td>
+                <td class="terms">
+                  ул. Октябрьская, 1А. Музей в синагоге; экскурсии на русском /
+                  английском / немецком. Суббота закрыта.
+                </td>
+                <td class="source">
+                  <a
+                    href="https://jmkaliningrad.org/"
+                    target="_blank"
+                    rel="noopener"
+                    >jmkaliningrad.org</a
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="copy-btn" id="copySelected">
+          Скопировать результат выбранного
+        </button>
+        <span class="copy-status" id="copyStatus" aria-live="polite"></span>
+      </div>
+
+      <footer>Цены уточняйте перед визитом на сайте места.</footer>
+    </div>
+
+    <script>
+      const q = document.getElementById('q');
+      const rows = [...document.querySelectorAll('#rows tr')];
+      const count = document.getElementById('count');
+      const copyBtn = document.getElementById('copySelected');
+      const copyStatus = document.getElementById('copyStatus');
+
+      function update() {
+        const needle = q.value.trim().toLowerCase();
+        let shown = 0;
+        for (const row of rows) {
+          const hit = !needle || row.textContent.toLowerCase().includes(needle);
+          row.classList.toggle('is-hidden', !hit);
+          if (hit) shown++;
+        }
+        count.textContent = shown + ' из ' + rows.length;
+      }
+
+      function selectedNames() {
+        return rows
+          .filter(row => row.querySelector('.pick')?.checked)
+          .map(row => row.querySelector('.name')?.textContent.trim() || '')
+          .filter(Boolean);
+      }
+
+      async function copySelected() {
+        const names = selectedNames();
+        copyStatus.classList.remove('is-ok', 'is-err');
+
+        if (!names.length) {
+          copyStatus.textContent = 'Ничего не выбрано';
+          copyStatus.classList.add('is-err');
+          return;
+        }
+
+        const text = names.join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          copyStatus.textContent = 'Скопировано: ' + names.length;
+          copyStatus.classList.add('is-ok');
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            copyStatus.textContent = 'Скопировано: ' + names.length;
+            copyStatus.classList.add('is-ok');
+          } else {
+            copyStatus.textContent = 'Не удалось скопировать';
+            copyStatus.classList.add('is-err');
+          }
+        }
+      }
+
+      q.addEventListener('input', update);
+      copyBtn.addEventListener('click', copySelected);
+      update();
+    </script>
+  </body>
 </html>
